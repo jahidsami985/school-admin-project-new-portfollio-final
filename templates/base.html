@@ -1,31 +1,21 @@
-echo "<!DOCTYPE html>
-<html lang=\"en\">
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset=\"UTF-8\">
-    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-    <title>{% block title %}Django Project{% endblock %}</title>
-  {% load static %}
-
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>My School Admin</title>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href=\"{% url 'home' %}\">Home</a></li>
-                <li><a href=\"{% url 'sign_in' %}\">Sign In</a></li>
-                <li><a href=\"{% url 'sign_up' %}\">Sign Up</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'log_out' %}">Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'signin' %}">Sign In</a></li>
+                <li><a href="{% url 'signup' %}">Sign Up</a></li>
+            {% endif %}
+        </ul>
+    </nav>
 
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
-
-    <footer>
-        <p>&copy; 2025 Your Project</p>
-    </footer>
+    {% block content %}{% endblock %}
 </body>
-</html>" > templates/base.html
+</html>
